@@ -1,0 +1,92 @@
+---
+import Brand from '../components/Brand.astro'
+import {services,communities,client,trades,facebook,faq} from '../data/liberty'
+import '../styles/site.css'
+const {title,description,home=false,noindex=false,cover="kitchen"}=Astro.props
+const schema={
+  '@context':'https://schema.org','@type':'GeneralContractor', name:'Liberty Custom Builders, LLC', url: Astro.site?.href, telephone:'+18134850367',
+  address:{'@type':'PostalAddress',streetAddress:'407 S Duncan Ave',addressLocality:'Clearwater',addressRegion:'FL',postalCode:'33755',addressCountry:'US'},
+  openingHours:['Mo-Fr 08:00-18:00','Sa-Su 09:00-12:00'], areaServed:communities, sameAs:[facebook],
+  identifier:{'@type':'PropertyValue',propertyID:'Florida General Contractor License',value:'CGC1540165'},
+  logo:new URL('/images/liberty-logo.webp',Astro.site).href,image:new URL('/images/'+cover+'.webp',Astro.site).href
+}
+const ga=import.meta.env.PUBLIC_GA4_ID
+const email=import.meta.env.PUBLIC_CONTACT_EMAIL
+---
+<!doctype html>
+<html lang="en">
+<head>
+ <meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+ <title>{title} | Liberty Custom Builders</title>
+ <meta name="description" content={description}/>
+ <meta name="theme-color" content="#24241e"/>
+ {noindex && <meta name="robots" content="noindex"/>}
+ <link rel="canonical" href={new URL(Astro.url.pathname,Astro.site)}/>
+ <meta property="og:title" content={title+' | Liberty Custom Builders'} />
+ <meta property="og:description" content={description}/><meta property="og:image" content={schema.image}/>
+ <link rel="icon" type="image/webp" href="/images/liberty-logo.webp"/>
+ <link rel="preload" href="/fonts/source-400.woff2" as="font" type="font/woff2" crossorigin/>
+ <link rel="preload" href="/fonts/cormorant.ttf" as="font" type="font/ttf" crossorigin/>
+ <script type="application/ld+json" set:html={JSON.stringify(schema)}></script>
+ {ga && /^G-[A-Z0-9]+$/.test(ga) && <script is:inline async src={'https://www.googletagmanager.com/gtag/js?id='+ga}></script>}
+ {ga && /^G-[A-Z0-9]+$/.test(ga) && <script is:inline define:vars={{ga}}>
+ window.dataLayer=window.dataLayer||[]
+ window.gtag=function(){window.dataLayer.push(arguments)}
+ window.gtag('js',new Date())
+ window.gtag('config',ga)
+ </script>}
+</head>
+<body class:list={[{home}]}>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast" id="header">
+ <div class="mast-inner">
+ <Brand/>
+ <nav id="nav" aria-label="Primary">
+  <details class="drop"><summary>Residential <i></i></summary><div>
+   {services.slice(0,6).map(s=><a href={'/#'+s.id}>{s.title}</a>)}
+  </div></details>
+  <a href="/#commercial">Commercial</a>
+  <details class="drop"><summary>Projects <i></i></summary><div>
+   <a href="/#projects">Featured Projects</a>
+   <a href="/projects/the-madison/">The Madison Gallery</a>
+  </div></details>
+  <a href="/#process">Our Process</a>
+  <a href="/about/">About</a>
+  <a href="/#areas">Areas We Serve</a>
+  <a class="mobile-contact" href="#contact">Start Your Project</a>
+ </nav>
+ <a class="btn line mast-cta" href="#contact">Start Your Project</a>
+ <button type="button" id="menu" aria-label="Open menu" aria-controls="nav" aria-expanded="false"><span></span><span></span></button>
+ </div>
+</header>
+<main id="main"><slot /></main>
+<footer>
+ <div class="wrap foot-grid">
+ <div><Brand/><p>Florida General Contractor<br/>License CGC1540165</p></div>
+ <div><h3>Explore</h3><a href="/#services">Services</a><a href="/#projects">Projects</a><a href="/#process">Our Process</a><a href="/about/">About Our Team</a><a href="/#areas">Areas We Serve</a><a href="#faq">FAQs</a><a href="https://www.libertycustombuilders.com/blog" target="_blank" rel="noopener">Blog</a></div>
+ <div><h3>Contact</h3><a href="tel:+18134850367">813-485-0367</a>{email&&<a href={'mailto:'+email}>{email}</a>}<a href="https://www.google.com/maps/search/?api=1&query=407+S+Duncan+Ave+Clearwater+FL+33755" target="_blank" rel="noopener">407 S Duncan Ave<br/>Clearwater, FL 33755</a><a href={facebook} target="_blank" rel="noopener">Facebook</a></div>
+ <div><h3>Office hours</h3><p>Mon – Fri &nbsp; 8 am – 6 pm<br/>Sat – Sun &nbsp; 9 am – noon</p><a class="under" href={trades} target="_blank" rel="noopener">Subcontractor Interest Form</a></div>
+ </div>
+ <div class="wrap legal"><span>© {new Date().getFullYear()} Liberty Custom Builders, LLC</span><a href="/about/#community">Liberty Veteran Resiliency Fund</a><a href="https://www.libertycustombuilders.com/privacy-policy" target="_blank" rel="noopener">Privacy Policy</a></div>
+</footer>
+<dialog id="contact" class="panel" aria-labelledby="contact-title">
+ <button type="button" class="close" aria-label="Close contact panel" data-close></button>
+ <div class="panel-body">
+ <span class="eyebrow">Contact Liberty</span><h2 id="contact-title">Start your <em>project.</em></h2>
+ <p>Tell Taylor about your home or commercial space, your goals and your timeline. You can include photos and plans with your inquiry.</p>
+ <a href={client} class="btn dark" target="_blank" rel="noopener" data-inquiry>Open Project Form</a>
+ <a class="under call" href="tel:+18134850367">Call 813-485-0367</a>
+ <div class="address"><h3>Our office</h3><p>407 S Duncan Ave, Clearwater, FL 33755<br/>Monday – Friday, 8 am – 6 pm<br/>Saturday – Sunday, 9 am – noon</p>{email&&<a class="under" href={'mailto:'+email}>{email}</a>}<p>Serving South Tampa and Pinellas County, including St. Petersburg and the barrier islands.</p></div>
+ <a href={trades} class="under" target="_blank" rel="noopener">Subcontractor Interest Form</a>
+ </div>
+</dialog>
+<dialog id="faq" class="panel wide" aria-labelledby="faq-title">
+ <button type="button" class="close" aria-label="Close questions" data-close></button>
+ <div class="panel-body"><div class="eyebrow">Planning a project</div><h2 id="faq-title">Common <em>questions.</em></h2>
+ <div class="questions">{faq.map(([q,a])=><details name="faq-items"><summary>{q}<span></span></summary><p>{a}</p></details>)}</div>
+ <a class="btn dark" href="#contact">Start Your Project</a></div>
+</dialog>
+<slot name="overlay"/>
+<script src="../interactions.ts"></script>
+</body>
+</html>

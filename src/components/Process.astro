@@ -1,0 +1,14 @@
+---
+import {steps} from '../data/liberty'
+import Photo from './Photo.astro'
+---
+<section id="process" class="section process wrap">
+ <div class="process-img reveal"><Photo name="cabinets" /></div>
+ <div class="process-copy">
+   <div class="eyebrow">Our process</div>
+   <h2>From first call <br/><em>to final walkthrough.</em></h2>
+   <div class="questions">
+    {steps.map(([label,txt],i)=><details name="steps" open={i===0}><summary><small>0{i+1}</small>{label}<span></span></summary><p>{txt}</p></details>)}
+   </div>
+ </div>
+</section>

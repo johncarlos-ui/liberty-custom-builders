@@ -1,0 +1,107 @@
+---
+import Site from '../layouts/Site.astro'
+import Photo from '../components/Photo.astro'
+import Controls from '../components/Controls.astro'
+import Process from '../components/Process.astro'
+import {services,projects,communities} from '../data/liberty'
+const slides=['coastal','cali','kitchen','living']
+---
+<Site home cover="coastal" title="Luxury Home Remodeling & Restaurant Build-Outs in Tampa Bay" description="Owner-led kitchen and whole-home renovations, custom homes and restaurant build-outs in South Tampa, St. Petersburg and coastal Pinellas County.">
+<section class="hero" aria-label="Featured work" aria-roledescription="carousel">
+ <div class="hero-media">
+ {slides.map((name,i)=><div class:list={['slide',{active:i===0}]} aria-hidden={i!==0}><Photo name={name} priority={i===0} sizes="100vw" /></div>)}
+ </div>
+ <div class="hero-content">
+ <div class="eyebrow intro">Tampa Bay, Florida</div>
+ <h1><span>Luxury Home Remodels</span> <span><em>&amp;</em> Restaurant Build-Outs</span></h1>
+ <a class="btn ivory" href="#projects">Explore Our Work</a>
+ </div>
+ <div class="hero-base">
+ <a class="scroll-hint" href="#services"><span></span>Scroll to explore</a>
+ <div class="paging">
+ <div class="position"><span id="position">01</span><div class="track">{slides.map((s,i)=><button type="button" aria-label={"Show image "+(i+1)} aria-pressed={i===0}></button>)}</div><span>04</span></div>
+ <Controls noun="project image"/>
+ </div>
+ </div>
+ <span class="sr" id="slide-label" aria-live="polite"></span>
+</section>
+<section id="services" class="section wrap">
+ <div class="split-heading reveal">
+ <div><span class="eyebrow">What we build</span><h2>Homes <em>&amp;</em> restaurants.</h2></div>
+ <p>From a kitchen in St. Petersburg to a dining room in South Tampa, you work directly with our owners. Taylor, our in-house designer, guides your selections for every finish.</p>
+ </div>
+ <div class="paths">
+ {[
+  ['residential','Residential','Kitchens, whole-home remodels and custom builds','kitchen'],
+  ['commercial','Restaurants & Commercial','Build-outs and front-of-house renovations','cali']
+ ].map(([id,title,sub,img])=><a class="path reveal" href={'#'+id}>
+  <Photo name={img} /><div><h3>{title}</h3><p>{sub}</p></div><span class="more-icon" aria-hidden="true"></span></a>)}
+ </div>
+</section>
+<section class="values">
+ <div class="wrap section">
+  <div class="split-heading reveal">
+   <div><span class="eyebrow">The Liberty difference</span><h2>You’ll know <em>who’s on site.</em></h2></div>
+   <a class="under" href="/about/">Meet Our Team</a>
+  </div>
+  <div class="pillars">
+   {[
+    ['Owners on site','Jacob or Brett is on site every day work is underway. You can take your questions directly to the person running your project.'],
+    ['A clear schedule','Homeowners get a weekly plan. Restaurant operators get a daily email with progress, upcoming work and decisions.'],
+    ['Design guidance','Taylor, our in-house designer, helps you choose every finish. That guidance is part of every project.'],
+    ['Options before changes','If we find an issue, we explain what it means for your budget and timing. You see the options before deciding how to proceed.']
+   ].map(([title,body])=><div class="reveal"><h3>{title}</h3><p>{body}</p></div>)}
+  </div>
+ </div>
+</section>
+<section id="projects" class="section wrap">
+ <div class="split-heading reveal"><div><span class="eyebrow">Portfolio</span><h2>Selected <em>projects.</em></h2></div><a class="under" href="/projects/the-madison/">The Madison Gallery</a></div>
+ <div class="project-grid">
+ {projects.slice(0,4).map(p=><a class="project reveal" href={'#project-'+p.id}>
+  <div class="crop"><Photo name={p.id==='cali'?'cali-loft':p.images[0]}/><span class="more-icon"></span></div>
+  <div class="caption"><h3>{p.name}</h3><span>{p.type}</span></div></a>)}
+ </div>
+</section>
+<Process />
+<section class="area" id="areas">
+ <Photo name="exterior" sizes="100vw" />
+ <div class="area-txt wrap reveal"><span class="eyebrow">Areas we serve</span>
+ <h2>South Tampa <em>&amp;</em><br/>coastal Pinellas.</h2>
+ <p>Our team works in Hyde Park, St. Petersburg, Belleair and Belleair Bluffs, along the barrier islands and north to Tarpon Springs.</p>
+ <a href="#locations" class="under">View Service Areas</a></div>
+</section>
+<section class="invite section wrap reveal">
+ <div class="eyebrow">Get in touch</div>
+ <h2>What are you <em>planning?</em></h2>
+ <div><a class="btn dark" href="#contact">Start Your Project</a><a class="under" href="tel:+18134850367">813-485-0367</a></div>
+ <p>Florida license CGC1540165 &nbsp; · &nbsp; At least one year of workmanship coverage on every project</p>
+</section>
+<Fragment slot="overlay">
+<dialog id="locations" class="panel" aria-labelledby="areas-title"><button type="button" class="close" aria-label="Close service areas" data-close></button>
+ <div class="panel-body"><div class="eyebrow">Tampa Bay</div><h2 id="areas-title">Areas we <em>serve.</em></h2>
+ {['South Tampa & St. Petersburg','The coast & barrier islands','North Pinellas'].map((h,i)=><div class="address"><h3>{h}</h3><p>{communities.slice([0,3,8][i],[3,8,12][i]).join(', ')}</p></div>)}
+ <a class="btn dark" href="#contact">Ask About Your Location</a></div>
+</dialog>
+<dialog id="residential" class="panel" aria-labelledby="res-title"><button type="button" class="close" aria-label="Close services" data-close></button><div class="panel-body">
+ <div class="eyebrow">Residential</div><h2 id="res-title">Your <em>home.</em></h2>
+ <p>Explore a single room or plan connected spaces together. Our team can coordinate flooring, millwork, windows and doors as part of your remodel.</p>
+ <div class="list">{services.slice(0,6).map(s=><a href={'#'+s.id}>{s.title}<span>+</span></a>)}</div>
+ </div></dialog>
+{services.map(s=><dialog id={s.id} class="panel" aria-labelledby={s.id+'-title'}>
+ <button type="button" class="close" aria-label="Close service" data-close></button>
+ <Photo class="panel-photo" name={s.img}/>
+ <div class="panel-body"><div class="eyebrow">{s.id==='commercial'?'Commercial construction':'Residential'}</div><h2 id={s.id+'-title'}>{s.title}</h2>
+ <p>{s.intro}</p><p>{s.scope}</p>
+ <div class="address" data-price={s.price?s.id:undefined}><h3>{s.price || 'Project pricing'}</h3><p>{s.cost||'Share the scope and location with our team for a detailed proposal.'}</p></div>
+ <a class="btn dark" href="#contact">Start Your Project</a>
+ <div class="related">{s.gallery&&<a href={'#project-'+s.gallery} class="under">View Project</a>}<a href="#process" class="under">Our Process</a><a href="#faq" class="under">FAQs</a>{s.id!=='commercial'&&<a href="#residential" class="under">All Services</a>}</div>
+ </div>
+</dialog>)}
+{projects.map(p=><dialog class="gallery" id={'project-'+p.id} aria-label={p.name}>
+ <button type="button" class="close" aria-label="Close gallery" data-close></button>
+ <div class="frames">{p.images.map((n,i)=><Photo name={n} sizes="95vw" hidden={i>0}/>)}</div>
+ <div class="gallery-bottom"><div><h3>{p.name}</h3><p>{p.description}</p></div><div class="gallery-control"><output>1 / {p.images.length}</output><Controls noun="photo"/></div></div>
+</dialog>)}
+</Fragment>
+</Site>
+

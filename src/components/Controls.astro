@@ -1,0 +1,8 @@
+---
+const {noun="slide"}=Astro.props
+---
+<div class="controls">
+ {[-1,1].map((delta)=><button type="button" data-delta={delta} class="circle" aria-label={(delta<0?'Previous ':'Next ')+noun}>
+ <svg viewBox="0 0 32 24" width="28" height="22" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true" style={delta<0?'transform:rotate(180deg)':''}><path d="M3 12h25M19 3l9 9-9 9"/></svg>
+ </button>)}
+</div>

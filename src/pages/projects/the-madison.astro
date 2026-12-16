@@ -1,0 +1,26 @@
+---
+import Site from '../../layouts/Site.astro'
+import Controls from '../../components/Controls.astro'
+const groups = [
+ ['One-bedroom residences',['Island with bar seating','Kitchen and laundry area','Island and living space','Marble island','Chandelier over a gray kitchen','Open shower','Round vanity mirror','Double vanity','Kitchen pendants','Kitchen with two stools','Stainless appliances','Vaulted ceiling','Kitchen and living room','Brass bathroom fittings','Recessed lighting','Dark kitchen counters']],
+ ['Two-bedroom residences',['Gray cabinets','Kitchen counter','White vanity','Lit vanity mirror','Dark bathroom cabinets','Stone bathroom walls','Island and cabinets']],
+ ['Three-bedroom residences',['White cabinetry','Kitchen lighting','Kitchen appliances','Built-in storage','Vanity and shower','Kitchen cabinetry','White kitchen','Bathroom finishes','Open kitchen and dining area']]
+] as const
+const gallery=groups.flatMap(([unit,items])=>items.map(label=>({unit,label})))
+---
+<Site title="The Madison Renovation Gallery" description="Explore the kitchens, bathrooms and interiors our team renovated at The Madison, organized by one-, two- and three-bedroom floor plan." cover="bath">
+ <div class="wrap article section madison">
+ <div class="eyebrow">Residential portfolio</div>
+ <h1>The <em>Madison.</em></h1>
+ <p>Our team renovated approximately 35 residences at The Madison. Explore the kitchens, bathrooms and living spaces by floor plan.</p>
+ {groups.map(([unit])=><section><h2>{unit}</h2><div class="mad-grid">
+ {gallery.map((item,i)=>item.unit===unit&&<button type="button" data-open-photo={i} aria-label={'Enlarge '+item.label}><img src={'/images/madison/'+(i+1)+'.webp'} loading="lazy" alt={item.label} /></button>)}
+ </div></section>)}
+ <div class="about-end" style="margin-top:60px"><a class="under" href="/#projects">All Projects</a><a href="#contact" class="btn dark">Start Your Project</a></div>
+ </div>
+ <dialog slot="overlay" class="gallery" id="madison-photo" aria-label="The Madison photo viewer">
+ <button type="button" class="close" aria-label="Close gallery" data-close></button>
+ <div class="frames">{gallery.map(({unit,label},i)=><img loading="lazy" src={'/images/madison/'+(i+1)+'.webp'} alt={unit+' — '+label} hidden={i>0}/>)}</div>
+ <div class="gallery-bottom"><h3>The Madison</h3><div class="gallery-control"><output>1 / 32</output><Controls noun="photo"/></div></div>
+ </dialog>
+</Site>

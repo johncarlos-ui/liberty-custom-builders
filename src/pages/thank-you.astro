@@ -1,0 +1,9 @@
+---
+import Site from '../layouts/Site.astro'
+import Process from '../components/Process.astro'
+import {facebook} from '../data/liberty'
+---
+<Site title="Your Project Inquiry" description="Learn what happens after you contact Liberty Custom Builders." noindex={true}>
+<section class="wrap section article"><div class="eyebrow">Next steps</div><h1>Thank you for <em>reaching out.</em></h1><p>Taylor, our in-house designer, reviews your project information and will follow up about the scope and timing. Then she’ll connect you with Jacob or Brett for a discovery call.</p><a class="under" href={facebook} target="_blank" rel="noopener">Follow Liberty on Facebook</a></section>
+<Process/>
+</Site>
