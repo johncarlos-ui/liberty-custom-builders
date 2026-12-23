@@ -4,7 +4,7 @@ import Photo from '../components/Photo.astro'
 import Controls from '../components/Controls.astro'
 import Process from '../components/Process.astro'
 import {services,projects,communities} from '../data/liberty'
-const slides=['coastal','cali','kitchen','living']
+const slides=['coastal','cali','bath','exterior']
 ---
 <Site home cover="coastal" title="Luxury Home Remodeling & Restaurant Build-Outs in Tampa Bay" description="Owner-led kitchen and whole-home renovations, custom homes and restaurant build-outs in South Tampa, St. Petersburg and coastal Pinellas County.">
 <section class="hero" aria-label="Featured work" aria-roledescription="carousel">
@@ -14,6 +14,7 @@ const slides=['coastal','cali','kitchen','living']
  <div class="hero-content">
  <div class="eyebrow intro">Tampa Bay, Florida</div>
  <h1><span>Luxury Home Remodels</span> <span><em>&amp;</em> Restaurant Build-Outs</span></h1>
+ <p>Across South Tampa and coastal Pinellas, we turn closed-off kitchens into gathering spaces and empty storefronts into restaurants.</p>
  <a class="btn ivory" href="#projects">Explore Our Work</a>
  </div>
  <div class="hero-base">
@@ -27,7 +28,7 @@ const slides=['coastal','cali','kitchen','living']
 </section>
 <section id="services" class="section wrap">
  <div class="split-heading reveal">
- <div><span class="eyebrow">What we build</span><h2>Homes <em>&amp;</em> restaurants.</h2></div>
+ <div><span class="eyebrow">What we build</span><h2>Homes <em>&amp;</em> Restaurants</h2></div>
  <p>From a kitchen in St. Petersburg to a dining room in South Tampa, you work directly with our owners. Taylor, our in-house designer, guides your selections for every finish.</p>
  </div>
  <div class="paths">
@@ -46,10 +47,10 @@ const slides=['coastal','cali','kitchen','living']
   </div>
   <div class="pillars">
    {[
-    ['Owners on site','Jacob or Brett is on site every day work is underway. You can take your questions directly to the person running your project.'],
-    ['A clear schedule','Homeowners get a weekly plan. Restaurant operators get a daily email with progress, upcoming work and decisions.'],
-    ['Design guidance','Taylor, our in-house designer, helps you choose every finish. That guidance is part of every project.'],
-    ['Options before changes','If we find an issue, we explain what it means for your budget and timing. You see the options before deciding how to proceed.']
+    ['Owners on Site','Jacob or Brett is on site every day work is underway. You can take your questions directly to the person running your project.'],
+    ['A Clear Schedule','Homeowners get a weekly plan. Restaurant operators get a daily email with progress, upcoming work and decisions.'],
+    ['Design Guidance','Taylor, our in-house designer, helps you choose every finish. That guidance is part of every project.'],
+    ['Options Before Changes','If we find an issue, we explain what it means for your budget and timing. You see the options before deciding how to proceed.']
    ].map(([title,body])=><div class="reveal"><h3>{title}</h3><p>{body}</p></div>)}
   </div>
  </div>
@@ -74,7 +75,6 @@ const slides=['coastal','cali','kitchen','living']
  <div class="eyebrow">Get in touch</div>
  <h2>What are you <em>planning?</em></h2>
  <div><a class="btn dark" href="#contact">Start Your Project</a><a class="under" href="tel:+18134850367">813-485-0367</a></div>
- <p>Florida license CGC1540165 &nbsp; · &nbsp; At least one year of workmanship coverage on every project</p>
 </section>
 <Fragment slot="overlay">
 <dialog id="locations" class="panel" aria-labelledby="areas-title"><button type="button" class="close" aria-label="Close service areas" data-close></button>
@@ -88,7 +88,13 @@ const slides=['coastal','cali','kitchen','living']
  <div class="list">{services.slice(0,6).map(s=><a href={'#'+s.id}>{s.title}<span>+</span></a>)}</div>
  </div></dialog>
 {services.map(s=><dialog id={s.id} class="panel" aria-labelledby={s.id+'-title'}>
- <button type="button" class="close" aria-label="Close service" data-close></button>
+ <div class="service-tools">
+  {s.id!=='commercial'&&<a class="service-back" href="#residential">
+   <svg width="20" height="16" viewBox="0 0 20 16" fill="none" aria-hidden="true"><path d="M9 1 2 8l7 7M2 8h17" stroke="currentColor" stroke-width="1.5"/></svg>
+   Back to Residential
+  </a>}
+  <button type="button" class="close" aria-label="Close service" data-close></button>
+ </div>
  <Photo class="panel-photo" name={s.img}/>
  <div class="panel-body"><div class="eyebrow">{s.id==='commercial'?'Commercial construction':'Residential'}</div><h2 id={s.id+'-title'}>{s.title}</h2>
  <p>{s.intro}</p><p>{s.scope}</p>

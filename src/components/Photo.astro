@@ -1,5 +1,13 @@
 ---
 import {photos} from '../data/liberty'
-const {name, priority=false, sizes="(max-width: 740px) 100vw, 55vw", alt=photos[name] ?? "", ...attrs}=Astro.props
+const {
+ name, priority=false, sizes="(max-width: 740px) 100vw, 55vw", alt=photos[name] ?? "",
+ loading=priority?'eager':'lazy', fetchpriority=priority?'high':'auto', ...attrs
+}=Astro.props
+const widths: Record<string, number> = {
+ kitchen: 2048, cali: 2048, coastal: 2048, living: 2240, exterior: 1600, windows: 1284
+}
+const path='/images/'+name
 ---
-<img src={'/images/'+name+'.webp'} srcset={`/images/${name}-sm.webp 860w, /images/${name}.webp ${['kitchen','cali','coastal'].includes(name)?2048:name==='living'?2240:1500}w`} sizes={sizes} loading={priority?'eager':'lazy'} fetchpriority={priority?'high':'auto'} decoding={priority?"sync":"async"} alt={alt} {...attrs}/>
+<img src={path+'.webp'} srcset={`${path}-sm.webp 860w, ${path}.webp ${widths[name] ?? 1500}w`}
+ sizes={sizes} loading={loading} fetchpriority={fetchpriority} decoding={priority?"sync":"async"} alt={alt} {...attrs}/>

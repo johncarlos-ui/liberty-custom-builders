@@ -70,15 +70,60 @@ all<HTMLDialogElement>('.gallery').forEach(gallery=>{
 function track(eventName:string,data={}){
  ;(window as Window & {gtag?:Function}).gtag?.('event',eventName,data)
 }
+const inquiry = $<HTMLFormElement>('form[data-jobtread-web-form]')!
+const upload = $<HTMLInputElement>('input[type="file"]',inquiry)!
+const clearFiles = $('[data-clear-files]',inquiry)!
+const submit = $<HTMLButtonElement>('[data-submit-button]',inquiry)!
+const fallback = $('.form-fallback',inquiry)!
+function updateFiles(){
+ const files = Array.from(upload.files || [])
+ const oversized = files.reduce((sum,file)=>sum+file.size,0)>50_000_000
+ const message = oversized ? 'Please choose files totaling 50 MB or less.' : ''
+ upload.setCustomValidity(message)
+ $('#upload-status')!.textContent = message || files.map(f=>f.name).join(', ')
+ clearFiles.hidden = !files.length
+}
+upload.addEventListener('change',updateFiles)
+clearFiles.onclick=()=>{upload.value='';updateFiles();upload.focus()}
+// Only JobTread may send this form. Never post project details to the static site.
+inquiry.addEventListener('submit',event=>event.preventDefault())
+inquiry.addEventListener('success',()=>track('generate_lead',{form_name:'project_inquiry'}))
+function openInquiry(){
+ track('intake_open')
+ if(document.getElementById('jobtread-embed'))return
+ if(location.protocol==='file:'){
+  delete inquiry.dataset.successUrl
+  inquiry.dataset.successMessage='Thank you for reaching out. Taylor will follow up about your project.'
+ }
+ const script=document.createElement('script')
+ script.id='jobtread-embed'
+ script.src='https://app.jobtread.com/web-form.js'
+ script.async=true
+ const timeout=window.setTimeout(()=>{fallback.hidden=false},8000)
+ script.onload=()=>{
+  clearTimeout(timeout)
+  fallback.hidden=true
+  submit.disabled=false
+ }
+ script.onerror=()=>{
+  clearTimeout(timeout)
+  fallback.hidden=false
+  script.remove()
+ }
+ document.head.append(script)
+}
 let previous:HTMLElement|null=null
 const current=()=>$<HTMLDialogElement>('dialog[open]')
 function showPanel(target:HTMLDialogElement,n=0){
+ const backToService = target.id==='residential' ? current()?.id : null
  if(!current())previous=document.activeElement as HTMLElement
  current()?.close()
  menuState(false)
  viewers.get(target.id)?.(n)
  target.showModal()
  target.scrollTop=0
+ if(target.id==='contact')openInquiry()
+ if(backToService)$<HTMLAnchorElement>('.list a[href="#'+backToService+'"]',target)?.focus()
  const price=$('[data-price]',target)
  if(price&&'IntersectionObserver' in window){
    const watch=new IntersectionObserver(entries=>{if(entries[0].isIntersecting){track('pricing_view',{service:price.dataset.price});watch.disconnect()}},{threshold:.5})
@@ -110,7 +155,6 @@ document.addEventListener('click',ev=>{
  const a=(ev.target as Element).closest('a')
  if(!a||ev.ctrlKey||ev.metaKey||ev.shiftKey)return
  if(a.protocol==='tel:')track('phone_click')
- if(a.hasAttribute('data-inquiry'))track('intake_open')
  if(!a.hash||a.origin!==location.origin||a.pathname!==location.pathname)return
  const target=document.getElementById(a.hash.slice(1))
  if(target instanceof HTMLDialogElement){ev.preventDefault();showPanel(target)}

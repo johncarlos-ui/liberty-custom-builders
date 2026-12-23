@@ -1,7 +1,9 @@
 ---
 import Brand from '../components/Brand.astro'
-import {services,communities,client,trades,facebook,faq} from '../data/liberty'
+import ProjectInquiry from '../components/ProjectInquiry.astro'
+import {services,communities,trades,facebook,faq} from '../data/liberty'
 import '../styles/site.css'
+import '../styles/inquiry.css'
 const {title,description,home=false,noindex=false,cover="kitchen"}=Astro.props
 const schema={
   '@context':'https://schema.org','@type':'GeneralContractor', name:'Liberty Custom Builders, LLC', url: Astro.site?.href, telephone:'+18134850367',
@@ -62,24 +64,16 @@ const email=import.meta.env.PUBLIC_CONTACT_EMAIL
 <main id="main"><slot /></main>
 <footer>
  <div class="wrap foot-grid">
- <div><Brand/><p>Florida General Contractor<br/>License CGC1540165</p></div>
+ <div><Brand/><p>Florida General Contractor<br/>License CGC1540165</p>
+  <p class="warranty">At least one year of workmanship coverage on every project.</p>
+ </div>
  <div><h3>Explore</h3><a href="/#services">Services</a><a href="/#projects">Projects</a><a href="/#process">Our Process</a><a href="/about/">About Our Team</a><a href="/#areas">Areas We Serve</a><a href="#faq">FAQs</a><a href="https://www.libertycustombuilders.com/blog" target="_blank" rel="noopener">Blog</a></div>
  <div><h3>Contact</h3><a href="tel:+18134850367">813-485-0367</a>{email&&<a href={'mailto:'+email}>{email}</a>}<a href="https://www.google.com/maps/search/?api=1&query=407+S+Duncan+Ave+Clearwater+FL+33755" target="_blank" rel="noopener">407 S Duncan Ave<br/>Clearwater, FL 33755</a><a href={facebook} target="_blank" rel="noopener">Facebook</a></div>
  <div><h3>Office hours</h3><p>Mon – Fri &nbsp; 8 am – 6 pm<br/>Sat – Sun &nbsp; 9 am – noon</p><a class="under" href={trades} target="_blank" rel="noopener">Subcontractor Interest Form</a></div>
  </div>
  <div class="wrap legal"><span>© {new Date().getFullYear()} Liberty Custom Builders, LLC</span><a href="/about/#community">Liberty Veteran Resiliency Fund</a><a href="https://www.libertycustombuilders.com/privacy-policy" target="_blank" rel="noopener">Privacy Policy</a></div>
 </footer>
-<dialog id="contact" class="panel" aria-labelledby="contact-title">
- <button type="button" class="close" aria-label="Close contact panel" data-close></button>
- <div class="panel-body">
- <span class="eyebrow">Contact Liberty</span><h2 id="contact-title">Start your <em>project.</em></h2>
- <p>Tell Taylor about your home or commercial space, your goals and your timeline. You can include photos and plans with your inquiry.</p>
- <a href={client} class="btn dark" target="_blank" rel="noopener" data-inquiry>Open Project Form</a>
- <a class="under call" href="tel:+18134850367">Call 813-485-0367</a>
- <div class="address"><h3>Our office</h3><p>407 S Duncan Ave, Clearwater, FL 33755<br/>Monday – Friday, 8 am – 6 pm<br/>Saturday – Sunday, 9 am – noon</p>{email&&<a class="under" href={'mailto:'+email}>{email}</a>}<p>Serving South Tampa and Pinellas County, including St. Petersburg and the barrier islands.</p></div>
- <a href={trades} class="under" target="_blank" rel="noopener">Subcontractor Interest Form</a>
- </div>
-</dialog>
+<ProjectInquiry email={email}/>
 <dialog id="faq" class="panel wide" aria-labelledby="faq-title">
  <button type="button" class="close" aria-label="Close questions" data-close></button>
  <div class="panel-body"><div class="eyebrow">Planning a project</div><h2 id="faq-title">Common <em>questions.</em></h2>

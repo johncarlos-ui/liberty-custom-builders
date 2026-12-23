@@ -20,7 +20,7 @@ npm run review
 npm run preview
 ```
 
-Astro builds the static site in `dist/`. The review script makes a single offline file named `Liberty-Preview.html` in the project folder. Open it directly in a browser with JavaScript enabled. It combines the homepage, About and The Madison into one file. The external forms, map, social profile and the current site's blog and privacy policy need internet access. The separate thank-you route is available in the Astro build at `/thank-you/`. Generate review files with the optional analytics variable unset.
+Astro builds the static site in `dist/`. The review script makes a single file named `Liberty-Preview.html` in the project folder. Open it directly in a browser with JavaScript enabled. It combines the homepage, About and The Madison into one file. Both JobTread forms are live and require internet access, as do the map, social profile, blog and privacy policy. The preview shows a confirmation message after a successful inquiry. The deployed site redirects to `/thank-you/`. Generate review files with the optional analytics variable unset.
 
 ## Design and content
 
@@ -33,6 +33,6 @@ Edit the services, galleries, intake URLs and process in `src/data/liberty.ts`. 
 ## Before going live
 
 - Approve the homepage, service hierarchy and community wording. Verify office hours, general email, bathroom pricing, location coverage and any review quotes. Set `PUBLIC_CONTACT_EMAIL` only after confirmation.
-- The client and subcontractor links open the supplied JobTread forms. Confirm whether the client account supports a completion redirect, or obtain the supported embed with a verified success callback. Point successful client submissions to `/thank-you/` on the final domain and validate with an authorized test lead. No form was submitted during development.
-- Set `PUBLIC_GA4_ID` at build time once the property and consent configuration are ready. The current hooks report phone clicks, pricing views and intake opens. Wire the lead event to a verified successful submission. Opening a form is not counted as a conversion.
+- The project inquiry uses JobTread's web form script in `src/components/ProjectInquiry.astro` and `src/interactions.ts`. Keep its seven field names and referral options in sync with the hosted client form. If the script fails to load, visitors can use the hosted form or call. The subcontractor form remains a separate link. Verify CRM delivery, notifications and the thank-you redirect with an authorized test lead.
+- Set `PUBLIC_GA4_ID` at build time once the property and consent configuration are ready. The site tracks phone clicks, pricing views and intake opens. Only JobTread's success event triggers `generate_lead`.
 - Build dedicated service and city pages in the next batches. Verify the commercial project names and photos by location. Move the blog and privacy policy onto the new site, then check the full legacy URL redirect map before changing DNS. This review build leaves those existing links intact.

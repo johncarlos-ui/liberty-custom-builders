@@ -1,0 +1,64 @@
+---
+import Photo from './Photo.astro'
+import {client, trades} from '../data/liberty'
+
+const {email} = Astro.props
+// The hosted form and JobTread's embed share a public form key.
+const formKey = new URL(client).pathname.split('/').filter(Boolean).at(-1)
+const sources = ['Facebook','Google','Instagram','Internet Search','Referral','Website','Yard Signs']
+---
+<dialog id="contact" class="panel inquiry" aria-labelledby="contact-title">
+ <button type="button" class="close" aria-label="Close project inquiry" data-close></button>
+ <div class="inquiry-layout">
+  <div class="inquiry-photo">
+   <Photo name="copper" sizes="(max-width: 840px) 100vw, 430px" alt="" loading="eager" fetchpriority="low" />
+  </div>
+  <div class="inquiry-lead">
+   <span class="eyebrow">Contact Liberty</span>
+   <h2 id="contact-title">Start your <em>project.</em></h2>
+   <p>Tell us about your space. Taylor, our in-house designer, will follow up to discuss your plans and timing.</p>
+   <a class="inquiry-phone" href="tel:+18134850367">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 3h3l2 5-2.4 2.4a16 16 0 0 0 6 6L16 14l5 2v3a2 2 0 0 1-2 2A18 18 0 0 1 3 5a2 2 0 0 1 2-2Z"/></svg>
+    813-485-0367
+   </a>
+  </div>
+  <div class="inquiry-form">
+   <div class="eyebrow">Project inquiry</div>
+   <form class="jtwf" method="post" data-jobtread-web-form="true" data-key={formKey} data-success-url="/thank-you/">
+    <label>Full name<input name="contact.name" type="text" autocomplete="name" required /></label>
+    <label>Phone<input name="contact.custom.22NxEnHf4GV4" type="tel" autocomplete="tel" required /></label>
+    <label class="span-all">Email address<input name="contact.custom.22NxEnHSJNg7" type="email" autocomplete="email" required /></label>
+    <label class="span-all">Project address<input name="location.address" type="text" placeholder="Street address, city, state and ZIP" required /></label>
+    <label class="span-all">Project description<textarea name="job.description" rows="3" placeholder="What would you like to build or change?" required></textarea></label>
+    <label class="span-all source">How did you hear about us? <span>(optional)</span>
+     <select name="account.custom.22Pc8Uzs9KQ6">
+      <option value="">Select a source</option>
+      {sources.map(s=><option value={s}>{s}</option>)}
+     </select>
+    </label>
+    <div class="span-all attachments">
+     <label class="upload">
+      <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M3 15v5h18v-5"/></svg>
+      <span>Add photos or plans <small>(optional)</small><small class="upload-note">Up to 50 MB total</small></span>
+      <input type="file" name="account.files" multiple aria-describedby="upload-status" />
+     </label>
+     <div class="file-selection">
+      <span id="upload-status" role="status"></span>
+      <button type="button" data-clear-files hidden>Remove files</button>
+     </div>
+    </div>
+    <button type="submit" class="btn dark span-all" data-submit-button disabled>Send Inquiry</button>
+    <p class="span-all form-fallback" role="status" hidden>
+     Trouble loading the form? <a href={client}>Continue with JobTread</a> or <a href="tel:+18134850367">call our team</a>.
+    </p>
+   </form>
+  </div>
+  <div class="inquiry-office">
+   <h3>Our office</h3>
+   <p>407 S Duncan Ave, Clearwater, FL 33755<br/>Mon – Fri &nbsp; 8 am – 6 pm<br/>Sat – Sun &nbsp; 9 am – noon</p>
+   {email&&<a class="under" href={'mailto:'+email}>{email}</a>}
+   <p>Serving South Tampa and Pinellas County, including St. Petersburg and the barrier islands.</p>
+   <a class="under" href={trades} target="_blank" rel="noopener">Subcontractor Interest Form</a>
+  </div>
+ </div>
+</dialog>
